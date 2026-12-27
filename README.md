@@ -8,6 +8,8 @@ Draw boards, boxes and text, use auto layout, components and variables, and save
 
 [Use it live](https://forktheseguys.github.io/plain/). GitHub serves these same files: there is no build.
 
+![plain with a checkout design open: layers on the left, two boards in the middle, properties on the right](screenshot.png)
+
 ## Start
 
 Press "Use this template" on GitHub, or download the files. Then open `index.html`. Open and New board are in the menu at the top left.
@@ -23,7 +25,7 @@ To run the tests, open `test.html`. The result is on the page and in its title.
 | `style.css` | the look |
 | `main.js` | the behaviour, in parts with a heading each |
 | `test.html` | the tests |
-| `logo.svg` | the logo |
+| `logo.svg`, `screenshot.png` | the pictures on this page |
 
 Change a file and reload. That is the whole workflow.
 
