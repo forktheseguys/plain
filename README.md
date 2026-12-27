@@ -1,3 +1,5 @@
+<img src="logo.svg" alt="" width="120">
+
 # plain
 
 A design tool in plain HTML, CSS and JavaScript. No install, no build, no packages.
@@ -21,6 +23,7 @@ To run the tests, open `test.html`. The result is on the page and in its title.
 | `style.css` | the look |
 | `main.js` | the behaviour, in parts with a heading each |
 | `test.html` | the tests |
+| `logo.svg` | the logo |
 
 Change a file and reload. That is the whole workflow.
 
