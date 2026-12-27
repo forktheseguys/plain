@@ -9727,6 +9727,8 @@
   /* ── main ── */
 
   // The design of the first start stands in index.html, as text the browser does not run.
-  const example = document.getElementById('example').textContent.trimStart()
-  mountEditor(document.querySelector('main'), createSession(example))
+  // A page without one starts the editor itself, with a design and a host of its own.
+  const example = document.getElementById('example')
+  if (example) mountEditor(document.querySelector('main'), createSession(example.textContent.trimStart()))
+  else window.plain = { createSession, mountEditor }
 })()
