@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Running</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+  #results { position: fixed; z-index: 1; bottom: 0; left: 50%; translate: -50%; padding: 1rem 2rem; background: #fff }
+  .pass { color: #086b2c }
+  .fail { color: #b00020 }
+</style>
+
+<main></main>
+<ol id="results"></ol>
+
+<script type="text/html" id="example">
+<div title="Board" style="position:relative;width:640px;height:480px;background-color:white"><div title="Box" style="position:absolute;left:8px;top:8px;width:100px;height:100px;background-color:red"></div></div>
+</script>
+<script src="main.js"></script>
+<script>
+  const find = selector => document.querySelector(selector)
+  const press = name => find(`[data-action=${name}]`).click()
+  const source = find('.source textarea')
+  const start = source.value
+  const box = () => find('.surface iframe').contentDocument.querySelector('[title=Box]')
+  const frame = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+  let failed = 0
+
+  function apply(html) {
+    source.value = html
+    source.dispatchEvent(new Event('input'))
+    find('.source > button').click()
+  }
+
+  function equal(actual, expected) {
+    if (actual !== expected) throw new Error(`Expected ${expected}, got ${actual}`)
+  }
+
+  async function test(name, run) {
+    const line = document.createElement('li')
+    try {
+      await run()
+      line.className = 'pass'
+      line.textContent = `Passed: ${name}`
+    } catch (error) {
+      failed++
+      line.className = 'fail'
+      line.textContent = `Failed: ${name}. ${error.message}`
+    }
+    find('#results').append(line)
+  }
+
+  async function run() {
+    await test('the design is on the canvas', () => equal(box().style.left, '8px'))
+    await test('a change of the source shows on the canvas', async () => {
+      apply(start.replace('left:8px', 'left:40px'))
+      await frame()
+      equal(box().style.left, '40px')
+    })
+    await test('undo brings back every byte', () => {
+      press('undo')
+      equal(source.value, start)
+    })
+    await test('a file with a script is refused and nothing runs', async () => {
+      apply(start + '<img src="x" onerror="ran = 1"><script>ran = 1<\/script>')
+      await new Promise(done => setTimeout(done, 100))
+      equal(window.ran, undefined)
+      equal(find('main pre').hidden, false)
+      find('footer button').click()
+      equal(source.value, start)
+    })
+    document.title = failed ? `${failed} failed` : 'All passed'
+  }
+  run()
+</script>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plain</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+
+<main></main>
+
+<!-- The design you see first. The browser runs no script of an unknown type, so this is only text. -->
+<script type="text/html" id="example">
+<style>:root{--brand:#245bdd;--contrast:white;--ink:#17243b;--muted:#66748a;--surface-page:#f5f7fb;--surface-card:#ffffff;--surface-line:#e3e8f0;--density-pad:16px;--space-gap:24px}[theme="dark"]{--brand:#89aaff;--contrast:#17243b;--ink:#f2f5fc;--muted:#a5b1c6}[theme-surface="dark"]{--surface-page:#111a2b;--surface-card:#1c2940;--surface-line:#34435c}[theme-density="compact"]{--density-pad:8px}</style>
+<template id="secure-icon"><span style="font-size:14px;font-weight:700">✓</span></template>
+<template id="button" size="small" state="default"><div style="display:flex;align-items:center;justify-content:center;gap:8px;padding:var(--density-pad);background-color:var(--brand);border-radius:8px;color:var(--contrast);font-size:14px;font-weight:600"><ui-use component="secure-icon" toggle="icon"></ui-use><span slot="label">Continue</span></div></template>
+<template of="button" size="large" state="default"><div style="display:flex;align-items:center;justify-content:center;gap:8px;padding:var(--density-pad);background-color:var(--brand);border-radius:8px;color:var(--contrast);font-size:18px;font-weight:600"><ui-use component="secure-icon" toggle="icon"></ui-use><span slot="label">Place order</span></div></template>
+<template of="button" size="small" state="busy"><div style="display:flex;align-items:center;justify-content:center;gap:8px;padding:var(--density-pad);background-color:var(--brand);border-radius:8px;color:var(--contrast);font-size:14px;opacity:0.7"><ui-use component="secure-icon" toggle="icon"></ui-use><span slot="label">Processing</span></div></template>
+<template of="button" size="large" state="busy"><div style="display:flex;align-items:center;justify-content:center;gap:8px;padding:var(--density-pad);background-color:var(--brand);border-radius:8px;color:var(--contrast);font-size:18px;opacity:0.7"><ui-use component="secure-icon" toggle="icon"></ui-use><span slot="label">Processing order</span></div></template>
+<div title="Checkout" style="width:900px;height:760px;padding:40px;background-color:var(--surface-page);color:var(--ink);display:flex;flex-direction:column;gap:32px">
+ <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:22px;font-weight:700;letter-spacing:2px">FORM &amp; FIELD</span><span style="font-size:12px;color:var(--muted)">Secure checkout · Order review</span></div>
+ <div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;color:var(--muted)">BAG / DETAILS / PAYMENT</span><span style="font-size:36px;font-weight:700;letter-spacing:-1px">Checkout</span><span style="font-size:14px;color:var(--muted)">Review your details and confirm your order.</span></div>
+ <div style="display:flex;gap:var(--space-gap);align-items:flex-start">
+  <div title="Payment details" style="display:flex;flex-direction:column;gap:20px;flex:1;padding:24px;background-color:var(--surface-card);border-radius:12px">
+   <span style="font-size:18px;font-weight:600">Your details</span>
+   <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:var(--muted)">Email address</span><div style="padding:14px;border:1px solid #e3e8f0;border-radius:6px"><span title="Email" style="font-size:14px">alex.morgan@example.com</span></div></div>
+   <div style="display:flex;gap:12px"><div style="display:flex;flex-direction:column;gap:8px;flex:1"><span style="font-size:12px;color:var(--muted)">First name</span><div style="padding:14px;border:1px solid #e3e8f0;border-radius:6px"><span>Alex</span></div></div><div style="display:flex;flex-direction:column;gap:8px;flex:1"><span style="font-size:12px;color:var(--muted)">Last name</span><div style="padding:14px;border:1px solid #e3e8f0;border-radius:6px"><span>Morgan</span></div></div></div>
+   <span style="font-size:18px;font-weight:600">Payment method</span><div style="display:flex;justify-content:space-between;padding:16px;background-color:var(--surface-page);border-radius:6px"><span style="font-size:14px">Visa ending in 4242</span><span style="font-size:12px;color:var(--muted)">12 / 28</span></div>
+   <ui-use component="button" size="large" title="Pay button" label="Pay €148.00"></ui-use><span style="font-size:11px;color:var(--muted);text-align:center">Free returns for 30 days. Always.</span>
+  </div>
+  <div title="Order summary" style="width:280px;padding:24px;display:flex;flex-direction:column;gap:20px;background-color:var(--surface-card);border-radius:12px">
+   <span style="font-size:18px;font-weight:600">Your order</span><div title="Product illustration" style="position:relative;height:120px;background-color:#eee9df;border-radius:8px;display:flex;align-items:center;justify-content:center"><div title="Ceramic mug" style="position:absolute;left:42px;top:14px;width:84px;height:72px"><div style="position:absolute;top:61px;left:2px;width:78px;height:10px;background-color:#d6cdbd;border-radius:12px"></div><div style="position:absolute;left:49px;top:10px;width:34px;height:40px;border:8px solid #87947b;border-radius:16px"></div><div style="position:absolute;top:2px;width:62px;height:64px;background-color:#b5bda3;border-radius:5px 5px 17px 17px"><div style="height:8px;background-color:#87947b;border:2px solid #b5bda3;border-radius:4px"></div><div style="margin:5px 0 0 8px;width:6px;height:36px;border-radius:3px;background-color:#ffffff30"></div></div></div><div title="Ceramic mug" style="position:absolute;left:108px;top:34px;width:84px;height:72px"><div style="position:absolute;top:61px;left:2px;width:78px;height:10px;background-color:#d6cdbd;border-radius:12px"></div><div style="position:absolute;left:49px;top:10px;width:34px;height:40px;border:8px solid #52614f;border-radius:16px"></div><div style="position:absolute;top:2px;width:62px;height:64px;background-color:#71816c;border-radius:5px 5px 17px 17px"><div style="height:8px;background-color:#52614f;border:2px solid #71816c;border-radius:4px"></div><div style="margin:5px 0 0 8px;width:6px;height:36px;border-radius:3px;background-color:#ffffff30"></div></div></div></div>
+   <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:16px;font-weight:600">Everyday ceramic set</span><span style="font-size:12px;color:var(--muted)">Sage · Set of four · Qty 1</span></div>
+   <div style="display:flex;justify-content:space-between;font-size:13px"><span>Subtotal</span><span>€140.00</span></div><div style="display:flex;justify-content:space-between;font-size:13px"><span>Delivery</span><span>€8.00</span></div><div style="height:1px;background-color:var(--surface-line)"></div><div style="display:flex;justify-content:space-between;font-size:20px;font-weight:700"><span>Total</span><span title="Order total">€148.00</span></div><span style="font-size:11px;color:var(--muted)">Including VAT · Ships in 2–3 days</span>
+  </div>
+ </div><span style="font-size:11px;color:var(--muted)">FORM &amp; FIELD     /     Help     /     Returns     /     Privacy</span>
+</div>
+<div title="Confirmation" theme="dark" theme-surface="dark" style="width:520px;height:760px;padding:48px;display:flex;flex-direction:column;gap:32px;background-color:var(--surface-page);color:var(--ink)">
+ <span style="font-size:18px;font-weight:700;letter-spacing:2px">FORM &amp; FIELD</span><div style="height:40px"></div><div style="width:56px;height:56px;border-radius:28px;background-color:var(--brand);color:#17243b;display:flex;align-items:center;justify-content:center;font-size:28px"><span>✓</span></div>
+ <div style="display:flex;flex-direction:column;gap:16px"><span style="font-size:36px;font-weight:700;letter-spacing:-1px">Good things are on their way.</span><span style="font-size:15px;line-height:24px;color:var(--muted)">Thanks, Alex. Your order is confirmed. We’ll send tracking details as soon as it leaves our studio.</span></div>
+ <div style="padding:24px;display:flex;flex-direction:column;gap:16px;background-color:var(--surface-card);border-radius:12px"><span style="font-size:12px;color:var(--muted)">ORDER FF–2048</span><span style="font-size:18px;font-weight:600">Everyday ceramic set</span><span style="font-size:14px;color:var(--muted)">Arriving Thursday, 24 December</span><span style="font-size:20px;font-weight:700">€148.00</span></div>
+ <ui-use component="button" title="Continue shopping" label="Continue exploring" icon="false"></ui-use><span style="font-size:12px;color:var(--muted);text-align:center">Made with care. Delivered with purpose.</span>
+</div>
+</script>
