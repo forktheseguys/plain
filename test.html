@@ -57,6 +57,16 @@
       await frame()
       equal(box().style.left, '40px')
     })
+    await test('a press on a board is heard, and a pinch zooms', async () => {
+      const board = find('.surface iframe')
+      const at = board.getBoundingClientRect()
+      const target = find('.whole') ?? board.contentDocument.body
+      const [clientX, clientY] = target.matches('.whole') ? [at.x + 60, at.y + 60] : [60, 60]
+      for (const [type, scale] of [['gesturestart', 1], ['gesturechange', 2], ['gestureend', 2]])
+        target.dispatchEvent(Object.assign(new Event(type, { bubbles: true }), { scale, clientX, clientY }))
+      equal(find('[data-action=zoom]').textContent, '200%')
+      press('reset')
+    })
     await test('undo brings back every byte', () => {
       press('undo')
       equal(source.value, start)
